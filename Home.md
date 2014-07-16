@@ -9,3 +9,16 @@ CentOS 7 RTM
 PHP 5.4.16
 Smarty 3.1.9
 Perl 5.16.3
+
+Using Maia Transport Routes
+main.cf:
+transport_maps = mysql:/etc/postfix/mysql-transport.cf
+
+MySQL-transport.cf:
+host=localhost
+dbname=maia
+user=maia
+password=password
+query=select transport from maia_domains where routing_domain = %s;
+
+
