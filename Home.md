@@ -3,8 +3,10 @@ Welcome to the maia_mailguard wiki!
 
 SELinux fixes
 ------------
+<pre>
 chcon -R -t httpd_sys_rw_content_t themes/*
 setsebool httpd_can_network_connect 1
+</pre>
 
 Test environment
 ----------------
