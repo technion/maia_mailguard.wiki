@@ -27,7 +27,7 @@ host=localhost
 dbname=maia
 user=maia
 password=password
-query=SELECT transport FROM maia_domains WHERE routing_domain = '%s';[root@mx6 postfix]# more mysql-relay.cf
+query=SELECT transport FROM maia_domains WHERE routing_domain = '%s';
 
 MySQL-relay.cf:
 host=localhost
