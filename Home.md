@@ -3,8 +3,8 @@ Welcome to the maia_mailguard wiki!
 
 SELinux fixes
 ------------
-> chcon -R -t httpd_sys_rw_content_t themes/*
-> setsebool httpd_can_network_connect 1
+chcon -R -t httpd_sys_rw_content_t themes/*
+setsebool httpd_can_network_connect 1
 
 Test environment
 ----------------
@@ -15,14 +15,16 @@ Test environment
 
 Using Maia Transport Routes
 ---------------------------
-> main.cf:
-> transport_maps = mysql:/etc/postfix/mysql-transport.cf
+<pre>
+main.cf:
+transport_maps = mysql:/etc/postfix/mysql-transport.cf
 
-> MySQL-transport.cf:
-> host=localhost
-> dbname=maia
-> user=maia
-> password=password
-> query=SELECT transport FROM maia_domains WHERE routing_domain = '%s';
+MySQL-transport.cf:
+host=localhost
+dbname=maia
+user=maia
+password=password
+query=SELECT transport FROM maia_domains WHERE routing_domain = '%s';
+</pre>
 
 
