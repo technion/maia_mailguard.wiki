@@ -37,4 +37,14 @@ password=password
 query=SELECT 'OK' FROM maia_domains WHERE routing_domain = '%s';
 </pre>
 
+Creating Compile Directories
+----------------------------
+
+Because git doesn't store empty directories, you will need to create the themes/*/compiled directories yourself under the web root. Ensure they are writable by the web server.
+
+internal-init.php location
+--------------------------
+
+This file is now under the /admin/ folder under the web root. It is *highly* recommended that this entire folder be deleted once your installation is working.
+
 
