@@ -19,9 +19,26 @@ Note: This guide will not cover setup or hardening of the `MTA`, `Mysql` or `SSH
 
 Where possible we will use Ubuntu packages to meed `maia_mailguard` dependencies, however there are a few instances where we will have to install other ways.
 
-### Install AV/Anti-Spam software
+#### Install AV/Anti-Spam software
 
     apt-get -y install spamassasin pyzor razor clamav 
+
+#### Install Perl modules
+
+    apt-get -y install libarchive-zip-perl libberkeleydb-perl libconvert-tnef-perl libconvert-uulib-perl libcrypt-openssl-rsa-perl libdata-uuid-perl libencode-detect-perl libforks-perl libhtml-parser-perl libhttp-date-perl libmail-dkim-perl  libnet-cidr-lite-perl libnet-server-perl libtemplate-perl libunix-syslog-perl libtext-csv-perl
+
+Additionally you will need to install a few modules via cpan
+
+    perl -MCPAN -e shell
+    install Digest::SHA1
+
+#### Install PHP/PEAR modules
+
+    apt-get -y install php5-dev php-pear php-mail-mime php-mail-mimedecode php-mdb2 php-mdb2-driver-mysql php-net-smtp php-auth-sasl php-net-socket php-pager php-log php-db php-mail php5-sqlite php-htmlpurifier php5-gd
+
+Additionally you will need to install scrypt manually 
+
+    pecl install scrypt
 
 ## Setting up Maia_mailguard
 
