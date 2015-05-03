@@ -40,5 +40,43 @@ Additionally you will need to install scrypt manually
 
     pecl install scrypt
 
+#### Install Smarty
+
+    apt-get -y install smarty
+    ln -s /usr/share/php/smarty/libs /usr/share/php/Smarty
+
 ## Setting up Maia_mailguard
+
+We will now start to configure the server for maia.
+
+1. Download the .zip or `git fech` this repo
+2. Create a new user for maia:  
+`adduser maia`
+3. Create the required folders:  
+`mkdir -p /etc/maia/templates`  
+`mkdir -p /var/lib/maia/scripts`  
+`mkdir /var/www/maia`
+
+Now we have the directory structure setup we can copy the files in place
+
+1. `cd` into the `maia_mailguard` repo you downloaded earlier
+2. copy the maia and maiad conf files to /etc:  
+`cp maia.conf.dist /etc/maia/maia.conf`  
+`cp maiad.conf.dist /etc/maia/maiad.conf`
+3. copy the scripts into their directory:  
+`cp scripts/* /var/lib/maia/scripts/`
+4. copy the templates into their directory:  
+`cp templates/* /etc/maia/templates/`
+5. copy the web files into their directory:  
+`cp -R php/* /var/www/maia`
+6. We need to create 3 additional directories in `/var/www/maia`:  
+`mkdir /var/www/themes/desert_sand/compiled`  
+`mkdir /var/www/themes/dgm/compiled`  
+`mkdir /var/www/themes/ocean_surf/compiled`
+
+Once all the files are set up we need to fix permissions and ownership of the files
+
+`chown -R maia:maia /var/lib/maia /etc/maia`  
+`chmod 750 /var/lib/maia/scripts/*.pl`  
+`chmod 640 /etc/maia/templates/*.tpl`
 
