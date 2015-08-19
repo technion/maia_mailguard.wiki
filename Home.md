@@ -24,7 +24,7 @@ main.cf:
 
 MySQL-transport.cf:
 
-    host=localhost
+    hosts=127.0.0.1
     dbname=maia
     user=maia
     password=password
@@ -32,7 +32,7 @@ MySQL-transport.cf:
 
 MySQL-relay.cf:
 
-    host=localhost
+    hosts=127.0.0.1
     dbname=maia
     user=maia
     password=password
