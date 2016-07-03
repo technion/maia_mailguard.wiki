@@ -1,6 +1,10 @@
 Installation script for Ubuntu 14.04 and Maia Mailguard 1.0.4. Based on a previous script written by mr88talent at yahoo dot com for Ubuntu 12.04, heavily modified by chris.boyle.1978@gmail.com.
 
-Script Link: http://pastebin.com/WN5KD6ka
+Script Link [Updated 07/03/16]: http://pastebin.com/RsrxPkxG
+Script Link [OLD]: http://pastebin.com/WN5KD6ka
+
+
+**I believe the following issues have been resolved already but it's unverified:**
 
 There's an associated group of files "maia_files.tar.gz" that I have to find a place to host for download. Besides that, it appears to produce a functional installation of Maia Mailguard. There are some issues with Smarty 3 but I'm hoping that they'll be resolved soon.
 
