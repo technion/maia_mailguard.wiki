@@ -29,4 +29,16 @@ host=localhost
 With this:  
 hosts=127.0.0.1  
   
-This will resolve an issue with Postfix's MySQL lookups. I'll be making some changes and preparing a new script for Ubuntu 16.04 as soon as time permits.
+This will resolve an issue with Postfix's MySQL lookups.  
+  
+**Third:**  
+  
+You will likely get an email with the following errors, regarding clamav-unofficial-sigs:  
+  
+curl: (6) Could not resolve host: clamav.securiteinfo.com  
+  
+The reason is that there has been some major changes to the package since the version included in the script was written. You'll have to download the new version and install it via the instructions in the INSTALL file. Don't forget to comment out or remove the entry for the old version from /etc/crontab:  
+  
+Link: https://github.com/extremeshok/clamav-unofficial-sigs  
+    
+I'll be making some changes and preparing a new script for Ubuntu 16.04 as soon as time permits.
