@@ -5,6 +5,20 @@ Script Link [OLD]: http://pastebin.com/WN5KD6ka
 
 **Known Issues:**  
   
+**First:**  
+  
+When the Quarantine gets Processed, you may receive an email with errors like this:  
+  
+plugin: failed to parse plugin (from @INC): Can't locate Mail/SpamAssassin/Plugin/SpamCop.pm:   Permission denied at (eval 41) line 1.  
+plugin: failed to parse plugin (from @INC): Can't locate Mail/SpamAssassin/Plugin/AutoLearnThreshold.pm:   Permission denied at (eval 42) line 1.  
+plugin: failed to parse plugin (from @INC): Can't locate Mail/SpamAssassin/Plugin/WhiteListSubject.pm:   Permission denied at (eval 43) line 1.  
+  
+This is due to a change that's caused one of the Cron jobs to be interpreted slightly different. The script launches in the Current Working Directory of /root and fails all Directory access. So, we must change the Cron job to this (Adding the dash after /bin/su):  
+  
+/bin/su - maia -s /bin/bash -c '/var/lib/maia/scripts/process-quarantine.pl --learn --report'  
+  
+**Second:**  
+  
 After installation, you may need to edit the following two files:  
 /etc/postfix/mysql-transport.cf  
 /etc/postfix/mysql-relay.cf  
